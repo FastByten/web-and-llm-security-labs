@@ -25,7 +25,7 @@ The lab's name was basically giving away the hint: "method-based." So instead of
 GET /admin-roles?username=wiener&action=upgrade
 ```
 
-My first attempt gave a 404, but that was just me messing up the request, I had the path typed twice by accident, and left some leftover headers in there from when it was still a POST (stuff like Content-Length that didn't make sense anymore since there was no body). Cleaned that up and sent it again, still logged in as `wiener`, and it worked. My account got upgraded. From there I could see the full admin panel and delete `carlos` like the lab wanted.
+My first attempt gave a 404, but that was just me messing up the request, I had the path typed twice by accident, and left some leftover headers in there from when it was still a POST (stuff like Content-Length that didn't make sense anymore since there was no body). Cleaned that up and sent it again, still logged in as `wiener`, and it worked. My account got upgraded and the lab solved.
 
 ## What the developer assumed
 
