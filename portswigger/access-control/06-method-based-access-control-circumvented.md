@@ -43,5 +43,5 @@ If I were the developer, I'd put the check inside the actual "change role" funct
 
 ## What I learned
 
-A 404 doesn't always mean "wrong idea," sometimes it just means I typo'd the request. Worth double checking the basics (headers, duplicated path) before assuming the whole approach is wrong.
-Looking at how the admin account does something legit first, then trying to do the same thing as a normal user, is a good pattern I want to keep using.
+* A 404 doesn't always mean "wrong idea," sometimes it just means I typo'd the request. Worth double checking the basics (headers, duplicated path) before assuming the whole approach is wrong.
+* Looking at how the admin account does something legit first, then trying to do the same thing as a normal user, is a good pattern I want to keep using.
