@@ -20,13 +20,13 @@ Just like I did in the earlier lab (#6), I sent that request to Burp Repeater an
 GET /my-account?id=carlos HTTP/2
 ```
 
-At first glance, it felt almost identical to the earlier lab—I checked the response in Repeater, saw `carlos`'s API key right there in the body, copied it, and submitted it to solve the lab.
+At first glance, it felt almost identical to earlier lab (#07). I checked the response in Repeater, saw `carlos`'s API key right there in the body, copied it, and submitted it to solve the lab.
 
 However, looking closer at the response status code, it wasn't a normal `200 OK` page load—it was actually a `302 Found` redirect trying to kick me back to `/login`. Even though the browser would normally follow that redirect automatically and hide the body from view, Burp Repeater showed me the raw HTTP response, where `carlos`'s full account page (including his API key) was still rendered inside the body of the redirect.
 
 ## What the developer assumed
 
-The developers assumed that triggering a `302` redirect to the login page whenever someone accesses another user's ID is enough to stop unauthorized users from seeing private data—not realizing that a redirect response can still carry an HTML body if the server doesn't immediately stop running the rest of the page logic.
+The developers assumed that triggering a `302` redirect to the login page whenever someone accesses another user's ID is enough to stop unauthorized users from seeing private data - not realizing that a redirect response can still carry an HTML body if the server doesn't immediately stop running the rest of the page logic.
 
 ## Root cause
 
