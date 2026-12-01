@@ -36,7 +36,7 @@ The developer assumed that users would only ever visit their own `/my-account` p
 
 Best I can explain it: the backend is using the `id` parameter from the URL directly to look up and display user account details, without actually checking if the person making the request is logged in as that specific user. 
 
-Basically, my session cookie proved I was logged in as `wiener`, so the server knew who I was—it just never compared my session cookie against the `id=carlos` parameter I was asking for. 
+Basically, my session cookie proved I was logged in as `wiener`, so the server knew who I was-it just never compared my session cookie against the `id=carlos` parameter I was asking for. 
 
 ## Fix
 
@@ -44,5 +44,5 @@ If I were the developer, I wouldn't rely on a user-controlled URL parameter like
 
 ## What I learned
 
-* Always pay attention to URL parameters right after logging in (like during a `302` redirect)—sometimes the biggest clues are sitting right in the first GET request.
+* Always pay attention to URL parameters right after logging in (like during a `302` redirect) - sometimes the biggest clues are sitting right in the first GET request.
 * Even though this was an Apprentice-level lab and felt super straightforward, it's a good reminder of how easily IDOR (Insecure Direct Object Reference) vulnerabilities happen when authentication (proving who you are) isn't paired with authorization (checking what you're allowed to see).
