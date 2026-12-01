@@ -31,6 +31,7 @@ Everything here is written in my own words, and only covers labs, practice platf
 | 6 | Method-based access control can be circumvented | Broken access control | [read](portswigger/access-control/06-method-based-access-control-circumvented.md ) |
 | 7 | User ID controlled by request parameter | Broken access control | [read]() |
 | 8 | User ID controlled by request parameter, with unpredictable user ID | Broken access control | [read]() | 
+| 9 | User ID controlled by request parameter with data leakage in redirect | Broken access control | [read]() |
 
 ## LLM security
 
