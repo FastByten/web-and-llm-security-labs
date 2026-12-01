@@ -29,6 +29,8 @@ Everything here is written in my own words, and only covers labs, practice platf
 | 4 | User role modified in user profile | Broken access control | [read](portswigger/access-control/04-user-role-modified-in-user-profile.md) |
 | 5 | URL-based access control ca be circumvented | Broken access control | [read](portswigger/access-control/05-url-based-access-control-circumvented.md) |
 | 6 | Method-based access control can be circumvented | Broken access control | [read](portswigger/access-control/06-method-based-access-control-circumvented.md ) |
+| 7 | User ID controlled by request parameter | Broken access control | [read]() |
+| 8 | User ID controlled by request parameter, with unpredictable user ID | Broken access control | [read]() | 
 
 ## LLM security
 
