@@ -1,0 +1,48 @@
+# Lab: User ID controlled by request parameter
+
+**Platform:** PortSwigger Web Security Academy
+
+**Topic:** Access control **Vulnerability class:** Broken access control / IDOR (horizontal privilege escalation)
+
+**Tools:** Burp Suite (Proxy, Repeater)
+
+## Goal
+
+Obtain the API key for the user `carlos` and submit it as the solution.
+
+## How I found it
+
+First, I logged into my own account using the provided credentials (`wiener:peter`) just to see how the account page loads normally. Looking at the traffic in Burp Suite, I noticed the request to load the account page uses a URL parameter to specify which user's page to display:
+
+```http
+GET /my-account?id=wiener HTTP/2
+```
+
+Since the parameter was just the username in plain text, I sent that request over to Repeater to see what would happen if I changed it. I swapped `wiener` out for `carlos`:
+
+```http
+GET /my-account?id=carlos HTTP/2
+```
+
+Honestly, I expected it to block me or redirect me back to the login page, especially since the lab only took me about five minutes to get through. Instead, it went straight through and loaded Carlos's account page in the response, with his API key sitting right there in the HTML (`2rBz7PDekE0CvdvdYWfBlhrxP8bh0EY5`). I copied the key, submitted it, and the lab was solved.
+
+*(Note: When logging in initially, the login POST request threw a `302` redirect to `/my-account?id=wiener`, which is how I caught the parameter in the first place).*
+
+## What the developer assumed
+
+The developer assumed that users would only ever visit their own `/my-account` page by clicking the normal links in the web interface, and that no one would manually edit the `id` parameter in the URL or intercept the request to put someone else's username in there. 
+
+## Root cause
+
+Best I can explain it: the backend is using the `id` parameter from the URL directly to look up and display user account details, without actually checking if the person making the request is logged in as that specific user. 
+
+Basically, my session cookie proved I was logged in as `wiener`, so the server knew who I was—it just never compared my session cookie against the `id=carlos` parameter I was asking for. 
+
+## Fix
+
+If I were the developer, I wouldn't rely on a user-controlled URL parameter like `?id=` to decide which account page to show. Instead, the server should pull the user's identity directly from their active server-side session token, or at the very least, verify that the logged-in user matches the requested `id` before returning any data.
+
+## What I learned
+
+* Always pay attention to URL parameters right after logging in (like during a `302` redirect)—sometimes the biggest clues are sitting right in the first GET request.
+* Even though this was an Apprentice-level lab and felt super straightforward, it's a good reminder of how easily IDOR (Insecure Direct Object Reference) vulnerabilities happen when authentication (proving who you are) isn't paired with authorization (checking what you're allowed to see).
