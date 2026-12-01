@@ -2,7 +2,7 @@
 
 **Platform:** PortSwigger Web Security Academy
 
-**Topic:** Access control; **Vulnerability class:** Broken access control (authorization check missing on an alternate HTTP method)
+**Topic:** Access control **Vulnerability class:** Broken access control (authorization check missing on an alternate HTTP method)
 
 **Tools:** Burp Suite (Proxy, Repeater)
 
