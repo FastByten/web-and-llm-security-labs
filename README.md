@@ -32,6 +32,7 @@ Everything here is written in my own words, and only covers labs, practice platf
 | 7 | User ID controlled by request parameter | Broken access control | [read](portswigger/access-control/07-lab-user-id-controlled-by-request-parameter.md) |
 | 8 | User ID controlled by request parameter, with unpredictable user ID | Broken access control | [read](portswigger/access-control/08-user-id-controlled-by-request-parameter-with-unpredictable-user-id's.md) | 
 | 9 | User ID controlled by request parameter with data leakage in redirect | Broken access control | [read](portswigger/access-control/09-user-id-controlled-by-request-parameter-with-data-leakage-in-redirect.md) |
+| 10 | User ID controlled by request parameter with password disclosure | Broken access control | [read](portswigger/access-control/10-user-id-controlled-by-request-parameter-with-password-disclosure.md) |
 
 ## LLM security
 
