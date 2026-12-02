@@ -21,7 +21,7 @@ GET /my-account?id=administrator HTTP/2
 
 ```
 
-The server responded with `200 OK` and returned the `administrator`'s account page—including their password in the response HTML. I copied the password, logged in as `administrator`, navigated to the admin panel, and deleted `carlos` to complete the lab.
+The server responded with `200 OK` and returned the `administrator`'s account page, including their password in the response HTML. I copied the password, logged in as `administrator`, navigated to the admin panel, and deleted `carlos` to complete the lab.
 
 ## What the developer assumed
 
