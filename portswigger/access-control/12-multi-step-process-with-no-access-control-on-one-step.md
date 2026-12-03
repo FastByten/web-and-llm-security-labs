@@ -2,7 +2,7 @@
 
 **Platform:** PortSwigger Web Security Academy
 
-**Topic:** Access control **Vulnerability class:** Broken access control (Insecure Direct Object Reference / IDOR)
+**Topic:** Access control **Vulnerability class:** Broken access control (missing function-level access control / vertical privilege escalation)
 
 **Tools:** Burp Suite (Proxy, Repeater)
 
