@@ -34,6 +34,8 @@ Everything here is written in my own words, and only covers labs, practice platf
 | 9 | User ID controlled by request parameter with data leakage in redirect | Broken access control | [read](portswigger/access-control/09-user-id-controlled-by-request-parameter-with-data-leakage-in-redirect.md) |
 | 10 | User ID controlled by request parameter with password disclosure | Broken access control | [read](portswigger/access-control/10-user-id-controlled-by-request-parameter-with-password-disclosure.md) |
 | 11 | Insecure direct object references | Broken access control | [read](portswigger/access-control/11-insecure-direct-object-references.md) |
+| 12 | Multi-step process with no access control on one step | Broken access control | [read](portswigger/access-control/12-multi-step-process-with-no-access-control-on-one-step.md) |
+| 13 | XX | Broken access control | [read](xx) |
 ## LLM security
 
 | # | Test | Tool | Write-up |
