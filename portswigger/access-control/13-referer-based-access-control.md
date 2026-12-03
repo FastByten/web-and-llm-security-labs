@@ -2,7 +2,7 @@
 
 **Platform:** PortSwigger Web Security Academy
 
-**Topic:** Access control — **Vulnerability class:** Broken access control (untrusted Referer header / vertical privilege escalation)
+**Topic:** Access control **Vulnerability class:** Broken access control (untrusted Referer header / vertical privilege escalation)
 
 **Tools:** Burp Suite (Proxy, Repeater)
 
