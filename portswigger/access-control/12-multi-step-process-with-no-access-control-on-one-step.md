@@ -14,7 +14,7 @@ Promote myself (wiener) to an administrator, even though I only have a normal us
 
 First I played around as the admin to see what "promote a user" actually looks like on the wire. The role change happens in two steps: a first request, then a confirmation request with `confirmed=true` in it. Once I saw that, I sent the confirmation request to Repeater.
 
-Then I logged in as wiener in a separate incognito window, grabbed wiener's session cookie, and pasted it into that confirmation request in Repeater. I also changed the target username from `carlos` to `wiener`, so the request was basically saying "I confirm the upgrade, for me, and here is my (non-admin) session." Sent it, got a 200, lab solved.
+Then I logged in as wiener in a separate incognito window, grabbed wiener's session cookie, and pasted it into that confirmation request in Repeater. I also changed the target username from `carlos` to `wiener`, so the request was basically saying "I confirm the upgrade, for me, and here is my (non-admin) session." Sent it, got a 302, lab solved.
 
 Before I found the intended way, I had actually solved it differently: I hand-built the request myself while logged in as wiener, copying the shape of the admin's requests and just fixing the Referer header. It worked, but it assumed I already knew what the admin request looked like. The cookie-swap way is the more honest proof, because it shows someone who was never an admin could pull it off too.
 
