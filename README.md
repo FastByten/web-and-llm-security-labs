@@ -14,8 +14,8 @@ Everything here is written in my own words, and only covers labs, practice platf
 - [x] Networking fundamentals (IP, DNS, ports, TCP/UDP, TLS)
 - [x] HTTP fundamentals (methods, status codes, cookies, authentication vs authorization, headers)
 - [x] Burp Suite basics (Proxy, HTTP history, Intercept, Repeater)
-- [ ] PortSwigger Web Security Academy: Access control (in progress)
-- [ ] PortSwigger Web Security Academy: SQL injection, XSS, authentication, SSRF, API testing
+- [x] PortSwigger Web Security Academy: Access control 
+- [ ] PortSwigger Web Security Academy: SQL injection, XSS, authentication, SSRF, API testing (in progress)
 - [ ] Python basics (HTTP requests, JSON, small automation scripts)
 - [ ] LLM security: OWASP Top 10 for LLM Applications, prompt injection, Garak
 
