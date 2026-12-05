@@ -36,6 +36,8 @@ Everything here is written in my own words, and only covers labs, practice platf
 | 11 | Insecure direct object references | Broken access control | [read](portswigger/access-control/11-insecure-direct-object-references.md) |
 | 12 | Multi-step process with no access control on one step | Broken access control | [read](portswigger/access-control/12-multi-step-process-with-no-access-control-on-one-step.md) |
 | 13 | Referer-based access control | Broken access control | [read](portswigger/access-control/13-referer-based-access-control.md) |
+| 14 | Vulnerabilities in password-based login | Authentication vulnerabilities | [read]() | 
+ 
 ## LLM security
 
 | # | Test | Tool | Write-up |
