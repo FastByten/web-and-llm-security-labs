@@ -2,7 +2,7 @@
 
 **Platform:** PortSwigger Web Security Academy
 
-**Topic:** Authentication — **Vulnerability class:** Username enumeration (response differences too subtle to see by eye → leads to credential brute force)
+**Topic:** Authentication — **Vulnerability class:** Username enumeration (response differences too subtle to see by eye / credential brute force)
 
 **Tools:** Burp Suite (Proxy, Intruder, Comparer)
 
@@ -12,13 +12,13 @@ Enumerate a valid username, brute-force that user's password, and log into their
 
 ## How I found it
 
-**Step 1: attack the username field.** I captured the login POST (the successful attempt gave a 302), sent it to Intruder, and ran Sniper with the username list. This time the results were messy: statuses and lengths varied from response to response, so sorting by length like in the previous lab was useless. The biggest response wasn't the valid username, it was just noise.
+I captured the login POST, sent it to Intruder, and ran Sniper with the username list. This time the results were messy: statuses and lengths varied from response to response, so sorting by length like in the previous lab was useless. The biggest response wasn't the valid username, it was just noise.
 
-**Step 2: compare responses by hand (and hit the wall).** I picked a few responses and diffed them in Comparer. I found differences, like a random analytics ID in a script tag and some extra whitespace, but none of them correlated with a specific username. Doing this by hand for a hundred responses would take forever.
+I picked a few responses and diffed them in Comparer. I found differences, like a random analytics ID in a script tag and some extra whitespace, but none of them correlated with a specific username. Doing this by hand for a hundred responses would take forever.
 
-**Step 3: grep-extract the error message.** Second time around I used Intruder's **Grep-Extract** (Intruder → Settings → Grep-Extract) to pull the error message `Invalid username or password` out of every response into a column. After the run, exactly one row was different: its message ended with a **trailing period** while all the others didn't. That row was the valid username.
+Second time around I used Intruder's Grep-Extract (Intruder - Settings - Grep-Extract) to pull the error message `Invalid username or password.` out of every response into a column. After the run, exactly one row was different: its message ended with a trailing period while all the others didn't. That row was the valid username.
 
-**Step 4: brute-force the password.** With the username fixed, I ran the same setup with the password list as the payload. One response came back as a 302, which means the login succeeded. Logged in with those credentials, lab solved.
+With the username fixed, I ran the same setup with the password list as the payload. One response came back as a 302, which means the login succeeded. Logged in with those credentials, lab solved.
 
 ## What the developer assumed
 
