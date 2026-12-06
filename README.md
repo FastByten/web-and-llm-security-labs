@@ -38,7 +38,7 @@ Everything here is written in my own words, and only covers labs, practice platf
 | 13 | Referer-based access control | Broken access control | [read](portswigger/access-control/13-referer-based-access-control.md) |
 | 14 | Username enumeration via different responses | Authentication / Password-based login | [read](portswigger/authentication/14-username-enumeration-via-different-responses.md) | 
 | 15 | Username enumeration via subtly different responses | Authentication / Password-based login | [read](portswigger/authentication/15-username-enumeration-via-subtly-different-responses.md) |
-| 16 | Username enumeration via response timing | Authentication / Password-based login [read](portswigger/authentication/16-username-enumeration-via-response-timing.md) |
+| 16 | Username enumeration via response timing | Authentication / Password-based login | [read](portswigger/authentication/16-username-enumeration-via-response-timing.md) |
 
 ## LLM security
 
