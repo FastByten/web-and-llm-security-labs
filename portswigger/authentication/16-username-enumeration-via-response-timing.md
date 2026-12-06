@@ -12,20 +12,20 @@ Enumerate a valid username, brute-force that user's password, and log in. The ap
 
 ## How I found it
 
-**Step 1: first attempt, and the wall.** I captured the login POST and ran a Sniper attack over the username list. The response times were all close together, nothing conclusive, and after a while some responses started complaining about too many login attempts. That told me two things: the timing signal was getting drowned out, and there was an IP-based rate limiter in the way.
+I captured the login POST and ran a Sniper attack over the username list. The response times were all close together, nothing conclusive, and after a while some responses started complaining about too many login attempts. That told me two things: the timing signal was getting drowned out, and there was an IP-based rate limiter in the way.
 
-**Step 2: make the timing signal readable.** The timing difference between a valid and invalid username only exists because the server checks the password when the username exists. With a short password that check is nearly instant, so I made the password in my request very long. Now a valid username forces the server to spend real time hashing it, and an invalid username skips that entirely. The gap between the two cases becomes big enough to measure.
+The timing difference between a valid and invalid username only exists because the server checks the password when the username exists. With a short password that check is nearly instant, so I made the password in my request very long. Now a valid username forces the server to spend real time hashing it, and an invalid username skips that entirely. The gap between the two cases becomes big enough to measure.
 
-**Step 3: bypass the IP block with Pitchfork.** Since the rate limiter keys on the client IP, I added an `X-Forwarded-For` header to the request and set up a **Pitchfork** attack:
+Since the rate limiter keys on the client IP, I added an `X-Forwarded-For` header to the request and set up a **Pitchfork** attack:
 
 - Payload position 1: the username list.
 - Payload position 2: payload type **Numbers**, from 0 to 100, step 1, with a payload processing rule that prefixes `1.1.1.` so each request gets a fresh IP like `1.1.1.0`, `1.1.1.1`, `1.1.1.2`, ...
 
 Pitchfork pairs them up: request N uses username N and IP N, so every request comes from a "different" IP and the rate limiter never trips.
 
-**Step 4: read the timing.** With the long password and fresh IPs, one username came back with a response time of ~168 ms while the next closest was around 30 ms lower. That outlier was the valid username: the server was hashing my long password for it.
+With the long password and fresh IPs, one username came back with a response time of ~168 ms while the next closest was around 30 ms lower. That outlier was the valid username: the server was hashing my long password for it.
 
-**Step 5: same trick for the password.** Fixed the username, ran the password list with the same Pitchfork + rotating `X-Forwarded-For` setup and the long password (long passwords make each attempt slow, but the timing spike is consistent). The correct password produced the 302, and logging in solved the lab.
+"Fixed the username, kept the same Pitchfork + rotating `X-Forwarded-For` setup (still needed to dodge the rate limiter), but swapped the payload list to the candidate passwords. No timing analysis needed this time, the correct password just returned a 302 instead of the usual failure response."
 
 ## What the developer assumed
 
@@ -37,8 +37,8 @@ They also didn't consider that an attacker can *amplify* the side channel: a lon
 
 Two stacked issues:
 
-1. **Timing side channel:** the login handler does slow password hashing only for usernames that exist, so response time leaks which usernames are valid. The identical error messages don't matter if the clock disagrees.
-2. **Trusted client-controlled IP:** the brute-force protection identifies the client by `X-Forwarded-For` (or similar), which the attacker can set to a fresh value per request.
+1. Timing side channel: the login handler does slow password hashing only for usernames that exist, so response time leaks which usernames are valid. The identical error messages don't matter if the clock disagrees.
+2. Trusted client-controlled IP: the brute-force protection identifies the client by `X-Forwarded-For` (or similar), which the attacker can set to a fresh value per request.
 
 ## Fix
 
