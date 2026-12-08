@@ -14,9 +14,9 @@ Brute-force Carlos's password and log into his account. The app blocks brute for
 
 I captured the login POST and ran a quick Sniper attack with the password list. On the third attempt the app responded with "You have made too many incorrect login attempts. Please try again in 1 minute(s)." So the protection is a failed-attempt counter, and it trips fast. Unlike the previous timing lab, no `X-Forwarded-For` trickery was needed here, so I dropped that header.
 
-I had read that a counter like this can often be reset by a **successful** login from the same session/IP. The lab hands me a valid account (`wiener:peter`), so the plan was: interleave my attacks on Carlos with successful logins as wiener, keeping the counter from ever filling up. In practice that means a payload where every third row is wiener's credentials and the rows between them are Carlos's password candidates.
+I had read that a counter like this can often be reset by a successful login from the same IP, so the plan was: interleave my attacks on Carlos with successful logins as wiener (from my own real IP), keeping the counter from ever filling up. In practice that means a payload where every third row is wiener's credentials and the rows between them are Carlos's password candidates.
 
-Since username and password both change per request, this is a **Pitchfork** attack with two payloads of equal length, aligned row by row:
+Since username and password both change per request, this is a Pitchfork attack with two payloads of equal length, aligned row by row:
 
 - Payload 1 (username): the candidate usernames, with `wiener` inserted every third row.
 - Payload 2 (password): the candidate passwords, with `peter` inserted every third row, at the same position.
@@ -37,7 +37,7 @@ The brute-force protection resets the failed-attempt counter on successful login
 
 ## Fix
 
-- Track failed attempts **per account** (and per session), and only reset or unlock based on that account's own state, e.g. time-based decay or an explicit unlock flow, never as a side effect of an unrelated successful login.
+- Track failed attempts per account (and per session), and only reset or unlock based on that account's own state, e.g. time-based decay or an explicit unlock flow, never as a side effect of an unrelated successful login.
 - Keep additional layers on top: throttling, IP reputation, alerting on many-attempts-one-account patterns (even if spread over time), and generic error messages.
 
 ## What I learned
