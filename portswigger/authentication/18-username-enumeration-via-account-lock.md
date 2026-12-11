@@ -18,9 +18,9 @@ I started by picking the 10 usernames I thought were most likely to exist and co
 
 Next, I loaded all 81 remaining candidate usernames, each repeated 10 times (810 requests total), into a single Sniper attack. Because the scan was moving too slowly on the default settings, I created a custom Resource pool and increased the Maximum concurrent requests from `10` to `40` to speed up the run.
 
-Sorting the results by response Length revealed one username whose responses changed starting on its fourth attempt—confirming that it was a valid account that had triggered the lockout threshold.
+Sorting the results by response Length revealed one username whose responses changed starting on its fourth attempt - confirming that it was a valid account that had triggered the lockout threshold.
 
-With the valid username identified, I configured a second Sniper attack—this time hardcoding the valid username and placing the payload marker on the `password` parameter using the candidate password list.
+With the valid username identified, I configured a second Sniper attack - this time hardcoding the valid username and placing the payload marker on the `password` parameter using the candidate password list.
 
 Just like before, the account lock triggered after the third failed attempt, causing subsequent wrong guesses to return standard lockout responses (length `3396`, with earlier non-locked failures at `3344`). However, the lockout did not stop the backend from evaluating the password properly: sorting by Length showed a single anomaly-payload `summer` returned status `200` with a distinct response length of `3266` because the error message was omitted. After waiting for the 1-minute lockout window to clear, I logged in with the valid username and `summer` to access the account page.
 
