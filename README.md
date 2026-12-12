@@ -41,6 +41,7 @@ Everything here is written in my own words, and only covers labs, practice platf
 | 16 | Username enumeration via response timing | Authentication / Password-based login | [read](portswigger/authentication/16-username-enumeration-via-response-timing.md) |
 | 17 | Broken brute-force protection, IP block | Authentication / Password-based login | [read](portswigger/authentication/17-broken-brute-force-protection-ip-block.md) |
 | 18 | Username enumeration via account lock | Authentication / Password-based login | [read](portswigger/authentication/18-username-enumeration-via-account-lock.md) |
+| 19 | Broken brute-force protection, multiple credentials per request | Authentication / Password-based login | [read](portswigger/authentication/19-broken-brute-force-protection-multiple-credentials-per-request.md) |
 
 ## LLM security
 
