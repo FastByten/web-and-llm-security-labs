@@ -10,11 +10,11 @@ Everything here is written in my own words, and only covers labs, practice platf
 
 ## Progress
 
-- [x] Linux fundamentals (filesystem, permissions, processes, packages)
-- [x] Networking fundamentals (IP, DNS, ports, TCP/UDP, TLS)
-- [x] HTTP fundamentals (methods, status codes, cookies, authentication vs authorization, headers)
-- [x] Burp Suite basics (Proxy, HTTP history, Intercept, Repeater)
-- [x] PortSwigger Web Security Academy: Access control 
+- [x] ~~Linux fundamentals (filesystem, permissions, processes, packages)~~
+- [x] ~~Networking fundamentals (IP, DNS, ports, TCP/UDP, TLS)~~
+- [x] ~~HTTP fundamentals (methods, status codes, cookies, authentication vs authorization, headers)~~
+- [x] ~~Burp Suite basics (Proxy, HTTP history, Intercept, Repeater)~~
+- [x] ~~PortSwigger Web Security Academy: Access control~~ 
 - [ ] PortSwigger Web Security Academy: SQL injection, XSS, authentication, SSRF, API testing (in progress)
 - [ ] Python basics (HTTP requests, JSON, small automation scripts)
 - [ ] LLM security: OWASP Top 10 for LLM Applications, prompt injection, Garak
@@ -60,7 +60,7 @@ Everything here is written in my own words, and only covers labs, practice platf
 
 ## Next steps
 
-1. Finish the access control labs, then move on to authentication, SQL injection, XSS, and SSRF.
+1. ~~Finish the access control labs~~, then move on to authentication, SQL injection, XSS, and SSRF.
 2. Learn enough Python to script HTTP requests and parse JSON.
 3. Return to Garak with a better understanding of what each probe and detector does, and investigate individual failures by hand.
 4. Work through the OWASP Top 10 for LLM Applications with small hands-on experiments.
