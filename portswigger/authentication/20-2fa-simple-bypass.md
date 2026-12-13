@@ -6,7 +6,7 @@
 
 ## Goal
 
-I already have Carlos's username and password (`carlos:montoya`), but not his 2FA verification code. Solve the lab by getting into his account page anyway.
+I already have Carlos's username and password, but not his 2FA verification code. Solve the lab by getting into his account page anyway.
 
 ## How I found it
 
@@ -22,7 +22,7 @@ Host: 0af40025031bf34c81ce1bdb00ac00bb.web-security-academy.net
 Cookie: session=rFfPhkRaHYH3xyPGhyYncgrKLn1M4fk
 ```
 
-No code, no completed 2FA step, just the session cookie from the pending login. Sent it, and got Carlos's account page back. Lab solved.
+No code, no completed 2FA step, just the session cookie from the pending login. Sent it, and got Carlos's account page back.
 
 ## What the developer assumed
 
