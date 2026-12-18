@@ -42,7 +42,8 @@ Everything here is written in my own words, and only covers labs, practice platf
 | 17 | Broken brute-force protection, IP block | Authentication / Password-based login | [read](portswigger/authentication/17-broken-brute-force-protection-ip-block.md) |
 | 18 | Username enumeration via account lock | Authentication / Password-based login | [read](portswigger/authentication/18-username-enumeration-via-account-lock.md) |
 | 19 | Broken brute-force protection, multiple credentials per request | Authentication / Password-based login | [read](portswigger/authentication/19-broken-brute-force-protection-multiple-credentials-per-request.md) |
-| 20 | 2FA simple bypass | Authentication / Multi-factor | [read](portswigger/authentication/20-2fa-simple-bypass.md)
+| 20 | 2FA simple bypass | Authentication / Multi-factor | [read](portswigger/authentication/20-2fa-simple-bypass.md) |
+| 21 | 2FA broken logic / enforcement | Authentication / Multi-factor | [read](portswigger/authentication/21-2fa-broken-logic.md) |
 
 ## LLM security
 
