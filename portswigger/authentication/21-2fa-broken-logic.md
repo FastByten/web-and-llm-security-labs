@@ -1,7 +1,9 @@
 # Lab: 2FA broken logic
 
 **Platform:** PortSwigger Web Security Academy
+
 **Topic:** Authentication — **Vulnerability class:** Broken 2FA enforcement (client-controlled identity in the verification step)
+
 **Tools:** Burp Suite (Proxy, Repeater, Intruder), Turbo Intruder
 
 ## Goal
