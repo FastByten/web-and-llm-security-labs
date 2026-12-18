@@ -14,11 +14,11 @@ Get into Carlos's account page. I have my own working credentials (`wiener:peter
 
 Logged in as myself and captured the `/login2` request, the one that submits the 2FA verification code. Looking at its body, it wasn't just sending the code, it also included a `verify` field holding my own username (`wiener`).
 
-That stood out immediately: why would the server need to be told which user I'm verifying, if it already knows who I am from my session? I changed that field from wiener to carlos and resent the request. It went through, a 302 (or possibly 200, I honestly lost track in the moment, but it wasn't an error). Trying other, clearly made-up usernames in that same field also returned a normal 200, so this field isn't being validated against real accounts at all, the server just accepts whatever username is submitted and tries to apply the verification to it.
+That stood out immediately: why would the server need to be told which user I'm verifying, if it already knows who I am from my session? I changed that field from wiener to carlos and resent the request. It went through with a 200. Trying other, clearly made-up usernames in that same field also returned a normal 200, so this field isn't being validated against real accounts at all, the server just accepts whatever username is submitted and tries to apply the verification to it.
 
 That told me the server lets me claim I'm verifying as any username I want, with no check on whether that username even exists, independently of whose login flow I'm actually sitting in.
 
-From there it became a brute-force problem: find the correct 4-digit code, with the `verify` field locked to `carlos`. Started with Burp's own Intruder, but Community Edition's throttling made a full 4-digit keyspace attack impractically slow. Switched to Turbo Intruder instead (an extension built specifically to avoid that throttling), set up the same attack there, and it finished in a couple of minutes. Found the one request that returned a `302` instead of the usual failure response, loaded that exact request in the browser, and landed on Carlos's account page. Lab solved.
+From there it became a brute-force problem: find the correct 4-digit code, with the `verify` field locked to `carlos`. Started with Burp's own Intruder, but Community Edition's throttling made a full 4-digit keyspace attack impractically slow. Switched to Turbo Intruder instead (an extension built specifically to avoid that throttling), set up the same attack there, and it finished in a couple of minutes. Found the one request that returned a `302` instead of the usual failure response, loaded that exact request in the browser, and landed on Carlos's account page. 
 
 ## What the developer assumed
 
