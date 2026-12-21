@@ -1,7 +1,7 @@
-# Lab: 2FA bypass using a brute-force attack (PortSwigger)
+# Lab: 2FA bypass using a brute-force attack 
 
 
-**Platform:** PortSwigger Web Security Academy\
+**Platform:** PortSwigger Web Security Academy
 
 **Topic:** Authentication — **Vulnerability class:** Broken authentication (2FA brute-force / lockout evasion)
 
