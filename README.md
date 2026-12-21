@@ -44,6 +44,7 @@ Everything here is written in my own words, and only covers labs, practice platf
 | 19 | Broken brute-force protection, multiple credentials per request | Authentication / Password-based login | [read](portswigger/authentication/19-broken-brute-force-protection-multiple-credentials-per-request.md) |
 | 20 | 2FA simple bypass | Authentication / Multi-factor | [read](portswigger/authentication/20-2fa-simple-bypass.md) |
 | 21 | 2FA broken logic / enforcement | Authentication / Multi-factor | [read](portswigger/authentication/21-2fa-broken-logic.md) |
+| 22 | 2FA bypass using a brute-force attack | Authentication / Multi-factor | [read](portswigger/authentication/22-2FA-bypass-using-a-brute-force-attack.md) |
 
 ## LLM security
 
