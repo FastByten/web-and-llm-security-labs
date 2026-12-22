@@ -45,6 +45,7 @@ Everything here is written in my own words, and only covers labs, practice platf
 | 20 | 2FA simple bypass | Authentication / Multi-factor | [read](portswigger/authentication/20-2fa-simple-bypass.md) |
 | 21 | 2FA broken logic / enforcement | Authentication / Multi-factor | [read](portswigger/authentication/21-2fa-broken-logic.md) |
 | 22 | 2FA bypass using a brute-force attack | Authentication / Multi-factor | [read](portswigger/authentication/22-2FA-bypass-using-a-brute-force-attack.md) |
+| 23 | Brute-forcing a stay-logged-in cookie | Authentication / Multi-factor | [read](portswigger/authentication/23-brute-forcing-a-stay-logged-in-cookie.md) |
 
 ## LLM security
 
