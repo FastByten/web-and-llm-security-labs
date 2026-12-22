@@ -1,11 +1,15 @@
 # Lab: 2FA bypass using a brute-force attack 
 
+> **Summary:** Bypassed PortSwigger's 2FA by automating the full login-to-MFA cycle in Python (`requests` + threading), working around a 2-attempt lockout and a resetting 4-digit code. Account takeover confirmed in ~4,200 attempts.
 
 **Platform:** PortSwigger Web Security Academy
 
 **Topic:** Authentication — **Vulnerability class:** Broken authentication (2FA brute-force / lockout evasion)
 
-**Tools:** Burp Suite (Repeater, Proxy history), Python (`requests`, `re`, `concurrent.futures`), Kali Linux terminal
+**Tools:** Burp Suite (Repeater, Proxy history), Python [Script](pentest-toolkit/multithreaded_auth_bruteforce.py) (`requests`, `re`, `concurrent.futures`), Kali Linux terminal, 
+
+
+
 
 ## Goal
 
@@ -13,29 +17,43 @@ Brute-force **carlos**’s 4-digit 2FA verification code and log in to his accou
 
 ## How I found it
 
-In Burp, I walked the normal login flow and noticed the `/login2` request carried both a `csrf` token and an `mfa-code` field, unlike an earlier, simpler 2FA lab. Testing an intentionally wrong code twice in Repeater showed the app enforces an attempt limit: two failed `mfa-code` submissions invalidate the session and kick the user back to `/login`, forcing a fresh login before another guess.
+I started by walking through a normal login as a real user would, just watching what Burp picked up. One request stood out immediately: `/login2` carried both a `csrf` token and an `mfa-code` field, which an earlier, simpler 2FA lab hadn’t needed. That was the first sign this lab had an extra layer built in.
 
-Mapping the full state machine in Proxy history showed four steps, each depending on a value from the one before it:
+To understand that layer, I sent two deliberately wrong codes through Repeater. The app’s response made the rule clear: two failed `mfa-code` attempts kill the session outright and bounce the user back to `/login`. So this wasn’t a simple “guess a four-digit number” problem — it was “guess twice, then log back in from scratch, then guess twice more,” over and over, until the right code turned up.
 
-1. `GET /login` = initial cookie + `csrf_1`
-2. `POST /login` = authenticate carlos, land on `/login2`
-3. `GET /login2` (or the redirect from step 2) = `csrf_2`
-4. `POST /login2` = submit a candidate `mfa-code`
 
-Since the code space is 0000–9999 and the code itself also expires and regenerates periodically, brute-forcing it meant automating the entire login-to-2FA cycle fast enough to outrun both the attempt lockout and the code’s reset window.
+Tracing the full round-trip through Burp’s Proxy history, the login breaks into four steps, each one dependent on a value handed off by the step before it:
 
-I had never written a line of Python before this, so I built it up gradually, one working piece at a time, rather than writing the whole attack at once:
+1. `GET /login` — issues the initial session cookie and a first CSRF token
+2. `POST /login` — submits the username and password, authenticates, and lands on `/login2`
+3. `GET /login2` (or the redirect from step 2) — issues a second, 2FA-specific CSRF token
+4. `POST /login2` — submits one candidate `mfa-code`
 
-- **Reusing cookies across requests.** `requests.Session()` is an object that automatically remembers and resends cookies, the same way a browser tab does. Without it, the server would treat every request as a brand-new, logged-out visitor, so this is what lets the script “stay logged in” between steps.
-- **Pulling a value out of raw HTML.** The CSRF token only exists inside the page’s HTML, e.g. `<input name="csrf" value="abc123">`. `re` (Python’s regex library) lets you search text for a pattern and pull out just the part you want - `re.search(r'name="csrf" value="([^"]+)"', page_text).group(1)` means “find that pattern, and give me back only what’s inside the quotes.”
-- **First working script:** `GET /login` to load the page, regex out `csrf_1`, then `session.post()` the username/password form data. `requests` automatically follows the server’s redirect, so the response already contains the `/login2` page - no extra request needed to get there.
-- **Telling success from failure.** My first attempt checked for the literal text “Incorrect verification code” in the response, which gave a false negative because PortSwigger’s actual wording was slightly different. The reliable signal turned out to be the final URL: a failed attempt leaves you on `/login2`, a successful one redirects to `/my-account`.
-- **Hitting the lockout.** Burp confirmed two failed `mfa-code` submissions kill the session. To avoid relogging in for every single guess, I wrapped the “load /login, log in, grab the new csrf” steps into a function, `def get_fresh_csrf():`. In Python, a function is just a named, reusable block of code - instead of retyping those four lines every time, calling `get_fresh_csrf()` runs them and hands back a fresh token.
-- **Testing two codes per login instead of one.** After a failed first attempt, the server’s response page already contains a *new* CSRF token for a second try, so I regex-extracted that one too and submitted a second candidate code before the session reset - doubling the attack’s speed for the same number of logins.
-- **A crash that looked like a bug but wasn’t.** The script died with `AttributeError: 'NoneType' object has no attribute 'group'`, meaning my regex found nothing in the page. Right before adding a couple of debug `print()` lines (showing the response URL and status code), I checked the PortSwigger lab instance and realized the lab had simply timed out in the background - it wasn't a logic error in the code.
-- **Going concurrent.** Single-threaded, the script could only test about 1 code per second - roughly 2 or 3 hours worst case against a code that resets every 15–30 minutes. `concurrent.futures.ThreadPoolExecutor` runs several copies of the same function at once, each in its own “thread”. The key detail: every thread needs its *own* `requests.Session()`, otherwise threads overwrite each other’s cookies and tokens mid-attack. I used `os._exit(0)` to instantly kill the whole process, and every thread with it, the moment one thread found the right code - a plain `break` would only have stopped that one thread’s loop, leaving the rest running.
-- **A silent slowdown.** Throughput degraded badly after \~3,400 attempts. The cause was that none of the requests had a `timeout=` set, so by default `requests` waits forever on a slow connection - a handful of stalled requests ended up quietly tying up most of the worker threads. Adding `timeout=5` to every request fixed it immediately.
-- With all of that in place - 8 worker threads, isolated sessions, and timeouts - the attack found Carlos’s correct code at around attempt **\~4,200** and landed on `/my-account`, confirming the takeover.
+The code itself is a four-digit number (0000–9999) that also expires and regenerates on its own every so often. So brute-forcing it meant automating this entire four-step cycle, fast enough to outrun both the two-attempt lockout and the code’s reset window.
+
+
+This was my first time writing Python, so I built the attack up incrementally — one working piece at a time — rather than trying to write the whole thing in one sitting.
+
+1. **Staying logged in.** `requests.Session()` is an object that automatically remembers and resends cookies between requests, the way a browser tab does. Without it, every request looks like a brand-new, logged-out visitor — this is what lets a script carry a login across several steps.
+2. **Pulling the CSRF token out of raw HTML.** The token only exists inline in the page, e.g. `<input name="csrf" value="abc123">`. Python’s `re` module searches text for a pattern and pulls out just the part that matters: `re.search(r'name="csrf" value="([^"]+)"', page_text).group(1)` means “find that pattern, then hand back only what’s inside the quotes.”
+3. **First working script.** `GET /login` to load the page, regex out the first CSRF token, then `session.post()` the username and password. `requests` follows the server’s redirect automatically, so the response already contains the `/login2` page — no separate request needed to fetch it.
+4. **Telling success from failure.** My first attempt checked the response text for “Incorrect verification code,” which gave a false negative — PortSwigger’s actual wording was slightly different. The reliable signal turned out to be the final URL instead: a failed attempt leaves you on `/login2`; a correct one redirects to `/my-account`.
+5. **Working around the lockout.** Since two wrong codes kill the session, I wrapped the “load `/login`, authenticate, grab a fresh CSRF token” steps into one reusable function, `get_fresh_csrf()`. A function is just a named, reusable block of code — instead of retyping those lines every time, calling the function runs them and hands back a new token.
+6. **Getting two guesses per login instead of one.** After a failed first attempt, the server’s response page already contains a new CSRF token for a second try. So I extracted that one too and submitted a second candidate code before the session reset — doubling the attack’s speed for the same number of logins.
+7. **A crash that looked like a bug, but wasn’t.** The script died with `AttributeError: 'NoneType' object has no attribute 'group'`, meaning the regex had found nothing in the page. Right before adding debug `print()` statements to chase it down, I checked the lab instance directly and found it had simply timed out in the background — not a logic error in the code at all.
+
+
+Single-threaded, the script could only test about one code per second — worst case, that’s two to three hours against a code that resets every 15–30 minutes. Too slow to be reliable.
+
+`concurrent.futures.ThreadPoolExecutor` fixes this by running several copies of the same function at once, each in its own thread. The detail that actually matters: every thread needs its own `requests.Session()`. Share one session across threads and they overwrite each other’s cookies and tokens mid-attack, breaking the whole flow for everyone.
+
+I also used `os._exit(0)` to kill the entire process the instant one thread found the right code — including every other thread still running. A plain `break` would only have stopped that one thread’s loop, leaving the rest to keep guessing uselessly.
+
+
+Around attempt 3,400, throughput degraded badly for no obvious reason. The cause: none of the requests specified a `timeout=`, and by default `requests` waits indefinitely on a slow connection. A handful of stalled requests were quietly tying up most of the worker threads, starving the rest of the pool. Adding `timeout=5` to every request fixed it immediately.
+
+
+With eight worker threads, an isolated session per thread, and timeouts in place, the attack found Carlos’s correct code at around attempt \~4,200 and landed on `/my-account` — confirming the account takeover.
 
 ## What the developer assumed
 
