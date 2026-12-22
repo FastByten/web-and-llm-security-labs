@@ -9,7 +9,7 @@
 
 
 ## Goal
-Analyze how the persistent "stay-logged-in" cookie is structured, reverse its encoding and hashing format, and brute-force Carlos's cookie using the provided candidate passwords list to gain unauthorized access to his **My account** page.
+Analyze how the persistent "stay-logged-in" cookie is structured, reverse its encoding and hashing format, and brute-force Carlos's cookie using the provided candidate passwords list to gain unauthorized access to his account.
 
 
 ## How I found it
