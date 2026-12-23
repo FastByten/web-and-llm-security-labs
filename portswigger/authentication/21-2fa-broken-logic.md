@@ -1,4 +1,5 @@
 # Lab: 2FA broken logic
+> **Summary:** Exploited an unbound 2FA flow by modifying the client-supplied `verify` parameter in `/login2` from `wiener` to `carlos`, allowing code validation against another user's account. Brute-forced the 4-digit code in Turbo Intruder to bypass Burp Community throttling and achieve account takeover via the resulting `302` redirect.
 
 **Platform:** PortSwigger Web Security Academy
 
