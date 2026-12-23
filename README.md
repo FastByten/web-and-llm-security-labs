@@ -46,6 +46,29 @@ Everything here is written in my own words, and only covers labs, practice platf
 | 21 | 2FA broken logic / enforcement | Authentication / Multi-factor | [read](portswigger/authentication/21-2fa-broken-logic.md) |
 | 22 | 2FA bypass using a brute-force attack | Authentication / Multi-factor | [read](portswigger/authentication/22-2FA-bypass-using-a-brute-force-attack.md) |
 | 23 | Brute-forcing a stay-logged-in cookie | Authentication / Other Mechanisms | [read](portswigger/authentication/23-brute-forcing-a-stay-logged-in-cookie.md) |
+| 24 | Offline password cracking | Authentication / Other Mechanisms | 🔜 Planned |
+| 25 | Password reset broken logic | Authentication / Other Mechanisms | 🔜 Planned |
+| 26 | Password reset poisoning via middleware | Authentication / Other Mechanisms | 🔜 Planned |
+| 27 | Password brute-force via password change | Authentication / Other Mechanisms | 🔜 Planned |
+| 28 | SQL injection vulnerability in WHERE clause allowing retrieval of hidden data | SQL Injection | 🔜 Planned |
+| 29 | SQL injection vulnerability allowing login bypass | SQL Injection | 🔜 Planned |
+| 30 | SQL injection with filter bypass via XML encoding | SQL Injection | 🔜 Planned |
+| 31 | SQL injection attack, querying the database type and version on Oracle | SQL Injection | 🔜 Planned |
+| 32 | SQL injection attack, querying the database type and version on MySQL and Microsoft | SQL Injection | 🔜 Planned |
+| 33 | SQL injection attack, listing the database contents on non-Oracle databases | SQL Injection | 🔜 Planned |
+| 34 | SQL injection attack, listing the database contents on Oracle | SQL Injection | 🔜 Planned |
+| 35 | SQL injection UNION attack, determining the number of columns returned by the query | SQL Injection | 🔜 Planned |
+| 36 | SQL injection UNION attack, finding a column containing text | SQL Injection | 🔜 Planned |
+| 37 | SQL injection UNION attack, retrieving data from other tables | SQL Injection | 🔜 Planned |
+| 38 | SQL injection UNION attack, retrieving multiple values in a single column | SQL Injection | 🔜 Planned |
+| 39 | Blind SQL injection with conditional responses | SQL Injection | 🔜 Planned |
+| 40 | Blind SQL injection with conditional errors | SQL Injection | 🔜 Planned |
+| 41 | Visible error-based SQL injection | SQL Injection | 🔜 Planned |
+| 42 | Blind SQL injection with time delays | SQL Injection | 🔜 Planned |
+| 43 | Blind SQL injection with time delays and information retrieval | SQL Injection | 🔜 Planned |
+| 44 | Blind SQL injection with out-of-band interaction | SQL Injection | 🔜 Planned |
+| 45 | Blind SQL injection with out-of-band data exfiltration | SQL Injection | 🔜 Planned |
+| 46 | Blind SQL injection with time delays and information retrieval | SQL Injection | 🔜 Planned |
 
 ## LLM security
 
