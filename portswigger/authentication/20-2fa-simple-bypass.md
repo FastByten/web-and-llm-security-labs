@@ -1,7 +1,10 @@
 # Lab: 2FA simple bypass
+> **Summary:** Bypassed 2FA by taking the `session` cookie issued right after password verification on `/login2` and sending it directly to `GET /my-account?id=carlos` in Burp Repeater. The app only enforced the 2FA screen in the UI, granting full account access before the second factor was ever verified.
 
 **Platform:** PortSwigger Web Security Academy
+
 **Topic:** Authentication — **Vulnerability class:** Broken 2FA enforcement (session authenticated before second factor is verified)
+
 **Tools:** Burp Suite (Proxy, Repeater)
 
 ## Goal
