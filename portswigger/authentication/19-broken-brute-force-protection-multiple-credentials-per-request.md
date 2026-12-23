@@ -1,4 +1,5 @@
 # Lab: Broken brute-force protection, multiple credentials per request
+> **Summary:** Bypassed a 3-attempt request limiter (and ruled out `X-Forwarded-For` spoofing) by submitting a JSON array of candidate passwords in `"password"` for `carlos` in Burp Repeater. Spotted the valid batch via a `302` response, then binary-searched the list down to the exact password for account takeover just because.
 
 **Platform:** PortSwigger Web Security Academy
 
@@ -34,7 +35,7 @@ What actually worked: the login request was already JSON, so instead of giving `
 
 First attempt failed on a missing comma, fixed the syntax, and got a `200` back, no error, meaning the server accepted multiple password guesses in one request without complaint.
 
-From there, I (with some AI help) split the full candidate password list into 2 batches of around 50 passwords each, formatted ready to paste straight into that array. Ran the first batch in Repeater and got a `302`, meaning one of those ~50 passwords was correct, but I had no way to tell which one from a single response. I could've just followed the redirect into the browser to access the account page and solve the lab, but since the `302` response doesn't tell you which entry in the array matched, I wanted to pinpoint the exact password.
+From there, I split the full candidate password list into 2 batches of around 50 passwords each, formatted ready to paste straight into that array. Ran the first batch in Repeater and got a `302`, meaning one of those ~50 passwords was correct, but I had no way to tell which one from a single response. I could've just followed the redirect into the browser to access the account page and solve the lab, but since the `302` response doesn't tell you which entry in the array matched, I wanted to pinpoint the exact password.
 
 To narrow it down without sending 50 individual requests, I used a binary search: split the winning batch roughly in half, sent just one half, checked whether I still got the `302`. Whichever half still produced it, contained the real password. Repeated that, halving the remaining candidates each time, until only one password was left. Entered the credentials in the browser, got into the account.
 
