@@ -1,4 +1,5 @@
 # Lab: Username enumeration via account lock
+> **Summary:** Enumerated a valid username in Burp Intruder by scaling to 40 concurrent requests and spotting a response-length shift at the 3-attempt lockout threshold. Then exploited a logic flaw where the locked-out login still leaked whether a password was correct via a distinct response length — recovering the valid password without bypassing the lockout timer itself.
 
 **Platform:** PortSwigger Web Security Academy
 
