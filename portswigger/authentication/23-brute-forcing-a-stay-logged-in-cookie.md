@@ -1,5 +1,5 @@
 # Lab: Brute-forcing a stay-logged-in cookie
-
+> **Summary:** Reversed a predictable `stay-logged-in` cookie (`base64(username:md5(password))`) and stripped the active `session` cookie in Burp Intruder to force fallback authentication. Brute-forced Carlos's token using chained payload rules (`MD5` -> `carlos:` prefix -> `Base64`) to bypass `/login` rate limits and achieve account takeover.
 
 **Platform:** PortSwigger Web Security Academy  
 
