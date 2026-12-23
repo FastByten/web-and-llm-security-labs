@@ -1,5 +1,5 @@
 # Lab: Broken brute-force protection, IP block
-**Summary:** Bypassed a failed-attempt lockout by interleaving Carlos's password guesses with periodic successful logins as a known user, exploiting the app's logic of resetting the counter on *any* successful login rather than per-account - using a Pitchfork attack in Burp Intruder to keep both payloads aligned row by row. Carlos's password recovered and account takeover confirmed.
+>**Summary:** Bypassed a failed-attempt lockout by interleaving Carlos's password guesses with periodic successful logins as a known user, exploiting the app's logic of resetting the counter on *any* successful login rather than per-account - using a Pitchfork attack in Burp Intruder to keep both payloads aligned row by row. Carlos's password recovered and account takeover confirmed.
 
 **Platform:** PortSwigger Web Security Academy
 
