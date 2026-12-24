@@ -1,4 +1,5 @@
 # Lab: Username enumeration via different responses
+>**Summary:** Enumerated a valid username via a 2-byte response-length difference in Burp Intruder, then brute-forced its password by spotting the single `302` redirect among otherwise identical `200` responses — successfully logging into the account with no rate limiting in place.
 
 **Platform:** PortSwigger Web Security Academy
 
@@ -18,7 +19,7 @@ I opened the login page and tried a random login, captured the POST request in B
 
 Same setup, but this time the payload marker went on the `password` field, with `an` fixed as the username and the candidate passwords as the payload. This time I sorted by status code: one entry came back with **302** while everything else stayed 200. A 302 after a login POST means "redirect to the logged-in page", i.e. success. That was the password (`pass` in my run).
 
-Entered the credentials in the browser, got into the account, lab solved.
+Entered the credentials in the browser, got into the account.
 
 ## What the developer assumed
 
