@@ -1,8 +1,9 @@
 # Lab: User ID controlled by request parameter with password disclosure
+>**Summary:** Escalated from a low-privilege account to full admin by swapping the `id` parameter on `/my-account` to `administrator` - the endpoint rendered the requested user's password into the HTML response regardless of session ownership, exposing admin credentials and enabling deletion of the target user.
 
 **Platform:** PortSwigger Web Security Academy
 
-**Topic:** Access control **Vulnerability class:** Broken access control (Horizontal/Vertical privilege escalation via IDOR & password disclosure)
+**Topic:** Access control — **Vulnerability class:** Broken access control (Horizontal/Vertical privilege escalation via IDOR & password disclosure)
 
 **Tools:** Burp Suite (Proxy, Repeater)
 
@@ -21,7 +22,7 @@ GET /my-account?id=administrator HTTP/2
 
 ```
 
-The server responded with `200 OK` and returned the `administrator`'s account page, including their password in the response HTML. I copied the password, logged in as `administrator`, navigated to the admin panel, and deleted `carlos` to complete the lab.
+The server responded with `200 OK` and returned the `administrator`'s account page, including their password in the response HTML. I copied the password, logged in as `administrator`, navigated to the admin panel, and deleted `carlos`.
 
 ## What the developer assumed
 
