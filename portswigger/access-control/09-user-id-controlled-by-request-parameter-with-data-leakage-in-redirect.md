@@ -1,8 +1,9 @@
 # Lab: User ID controlled by request parameter with data leakage in redirect
+>**Summary:** Requested another user's `/my-account` page and received a `302` redirect meant to block access - but the server failed to halt execution before the redirect, so the target's full profile and API key were still rendered in the response body, visible by inspecting the raw HTTP response in Burp rather than letting the browser silently follow the redirect.
 
 **Platform:** PortSwigger Web Security Academy
 
-**Topic:** Access control **Vulnerability class:** Broken access control (Data leakage in HTTP redirect response)
+**Topic:** Access control — **Vulnerability class:** Broken access control (Data leakage in HTTP redirect response)
 
 **Tools:** Burp Suite (Proxy, Repeater)
 
@@ -22,7 +23,7 @@ GET /my-account?id=carlos HTTP/2
 
 At first glance, it felt almost identical to earlier lab (#07). I checked the response in Repeater, saw `carlos`'s API key right there in the body, copied it, and submitted it to solve the lab.
 
-However, looking closer at the response status code, it wasn't a normal `200 OK` page load—it was actually a `302 Found` redirect trying to kick me back to `/login`. Even though the browser would normally follow that redirect automatically and hide the body from view, Burp Repeater showed me the raw HTTP response, where `carlos`'s full account page (including his API key) was still rendered inside the body of the redirect.
+However, looking closer at the response status code, it wasn't a normal `200 OK` page load - it was actually a `302 Found` redirect trying to kick me back to `/login`. Even though the browser would normally follow that redirect automatically and hide the body from view, Burp Repeater showed me the raw HTTP response, where `carlos`'s full account page (including his API key) was still rendered inside the body of the redirect.
 
 ## What the developer assumed
 
