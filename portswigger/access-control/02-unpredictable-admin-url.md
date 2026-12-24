@@ -1,6 +1,9 @@
-# Lab: Unprotected admin functionality with unpredictable URL (Portswigger)
+# Lab: Unprotected admin functionality with unpredictable URL
+>**Summary:** Found an admin panel's randomized path by reading client-side JavaScript via view-source, which conditionally rendered an admin link but shipped the hardcoded URL to every visitor regardless of role — accessed the panel directly with no server-side check and deleted the target user.
 
-**Platform:** Access control Vulnerability class: Broken access control (security through obscurity, information leak in client-side code) 
+**Platform:** PortSwigger Web Security Academy
+
+**Topic:** Access control — **Vulnerability class:** Broken access control (security through obscurity, information leak in client-side code) 
 
 **Tools:** Web browser (view-source with Ctrl+U), Burp Suite
 
