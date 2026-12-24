@@ -1,6 +1,9 @@
-# Lab: Unprotected admin functionality (Portswigger)
+# Lab: Unprotected admin functionality 
+>**Summary:** Discovered an unlinked admin panel by checking `robots.txt`, where a `Disallow` entry inadvertently revealed its path - the panel itself required no authentication, allowing direct access and deletion of the target user's account.
 
-**Platform:** Access control Vulnerability class: Broken access control (security through obscurity) 
+**Platform:** PortSwigger Web Security Academy
+
+**Topic:** Access control — **Vulnerability class:** Broken access control (security through obscurity) 
 
 **Tools:** Burp Suite (browser, HTTP history), web browser
 
