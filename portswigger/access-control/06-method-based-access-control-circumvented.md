@@ -1,8 +1,9 @@
 # Lab: Method-based access control can be circumvented
+>**Summary:** Self-promoted to admin by switching the role-upgrade request from `POST` to `GET` - the authorization check was only enforced on the POST path, so the equivalent GET request reached the same underlying function with no role verification at all.
 
 **Platform:** PortSwigger Web Security Academy
 
-**Topic:** Access control **Vulnerability class:** Broken access control (authorization check missing on an alternate HTTP method)
+**Topic:** Access control — **Vulnerability class:** Broken access control (authorization check missing on an alternate HTTP method)
 
 **Tools:** Burp Suite (Proxy, Repeater)
 
