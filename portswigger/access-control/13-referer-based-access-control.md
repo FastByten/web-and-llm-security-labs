@@ -15,7 +15,7 @@ Promote myself (wiener) to an administrator while logged in as a normal user. Th
 
 I logged in as the admin and promoted `carlos` through the panel, just to see what the request looks like. Unlike the previous lab, there was no confirmation step here, just one request: `GET /admin-roles?username=carlos&action=upgrade`. I noted the request line and, importantly, the Referer header it carried (`/admin`), since the lab name already hinted the Referer matters. I sent that exact request to Repeater.
 
-After that, I logged in as wiener in an incognito window (so my wiener session doesn't overwrite the admin session in the same browser, and my proxy history stays a clean low-priv story). From wiener's session I copied the session cookie, pasted it into the Repeater request in place of the admin's cookie, and changed the target username from `carlos` to `wiener`. The Referer and everything else stayed untouched, it was the genuine admin request, just wearing my session. Sent the request, got a 302, and wiener was an admin. Lab solved.
+After that, I logged in as wiener in an incognito window (so my wiener session doesn't overwrite the admin session in the same browser, and my proxy history stays a clean low-priv story). From wiener's session I copied the session cookie, pasted it into the Repeater request in place of the admin's cookie, and changed the target username from `carlos` to `wiener`. The Referer and everything else stayed untouched, it was the genuine admin request, just wearing my session. Sent the request, got a 302, and wiener was an admin. 
 
 
 ## What the developer assumed
