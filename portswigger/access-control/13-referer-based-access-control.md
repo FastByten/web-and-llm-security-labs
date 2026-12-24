@@ -1,8 +1,9 @@
 # Lab: Referer-based access control
+>**Summary:** Self-promoted to admin by replaying the role-upgrade request with a low-privilege session cookie while leaving the `Referer: /admin` header intact - the endpoint relied on that client-controlled header as proof of origin instead of verifying the requester's actual session role.
 
 **Platform:** PortSwigger Web Security Academy
 
-**Topic:** Access control **Vulnerability class:** Broken access control (untrusted Referer header / vertical privilege escalation)
+**Topic:** Access control — **Vulnerability class:** Broken access control (untrusted Referer header / vertical privilege escalation)
 
 **Tools:** Burp Suite (Proxy, Repeater)
 
