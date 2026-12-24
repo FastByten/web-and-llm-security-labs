@@ -1,7 +1,9 @@
-# Lab: User role controlled by request parameter (Portswigger)
+# Lab: User role controlled by request parameter 
+>**Summary:** Escalated privileges by editing a client-side `Admin` cookie from `false` to `true` — the server trusted this self-reported flag for authorization instead of verifying role server-side - granting access to the admin panel and deletion rights over the target user.
 
-**Topic:** Access control
-**Vulnerability class:** Broken access control (client-controlled authorization data)
+**Platform:** PortSwigger Web Security Academy
+
+**Topic:** Access control — **Vulnerability class:** Broken access control (client-controlled authorization data)
 
 **Tools:** Burp Suite (Proxy, Repeater, browser dev tools)
 
