@@ -1,8 +1,9 @@
 # Lab: User ID controlled by request parameter
+>**Summary:** Accessed another user's account page by editing the `id` parameter in the account URL from `wiener` to `carlos` - the server used that client-supplied value to look up account data without verifying it matched the authenticated session, exposing Carlos's API key directly in the response.
 
 **Platform:** PortSwigger Web Security Academy
 
-**Topic:** Access control **Vulnerability class:** Broken access control / IDOR (horizontal privilege escalation)
+**Topic:** Access control — **Vulnerability class:** Broken access control / IDOR (horizontal privilege escalation)
 
 **Tools:** Burp Suite (Proxy, Repeater)
 
@@ -24,7 +25,7 @@ Since the parameter was just the username in plain text, I sent that request ove
 GET /my-account?id=carlos HTTP/2
 ```
 
-Honestly, I expected it to block me or redirect me back to the login page, especially since the lab only took me about five minutes to get through. Instead, it went straight through and loaded Carlos's account page in the response, with his API key sitting right there in the HTML (`2rBz7PDekE0CvdvdYWfBlhrxP8bh0EY5`). I copied the key, submitted it, and the lab was solved.
+Honestly, I expected it to block me or redirect me back to the login page, especially since the lab only took me about five minutes to get through. Instead, it went straight through and loaded Carlos's account page in the response, with his API key sitting right there in the HTML (`2rBz7PDekE0CvdvdYWfBlhrxP8bh0EY5`). I copied the key and submitted it.
 
 *(Note: When logging in initially, the login POST request threw a `302` redirect to `/my-account?id=wiener`, which is how I caught the parameter in the first place).*
 
