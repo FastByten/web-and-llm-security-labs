@@ -1,8 +1,9 @@
 # Lab: Insecure direct object references
+>**Summary:** Noticed sequential chat-transcript filenames (`2.txt`, `3.txt`) and requested neighboring numbers directly via the download endpoint - no ownership check tied a transcript to its session, exposing another user's chat log and the password inside it, which was used to log into their account.
 
 **Platform:** PortSwigger Web Security Academy
 
-**Topic:** Access control **Vulnerability class:** Broken access control (Insecure Direct Object Reference / IDOR)
+**Topic:** Access control — **Vulnerability class:** Broken access control (Insecure Direct Object Reference / IDOR)
 
 **Tools:** Burp Suite (Proxy, Repeater)
 
@@ -22,7 +23,7 @@ Since I had downloaded transcripts and saw filenames increment (`2.txt` and `3.t
 GET /download-transcript/1.txt HTTP/2
 ```
 
-(I also tested `2.txt` and other numbered transcript files in Repeater.) The response returned chat log contents, which had `carlos`'s password. I used that password to log into `carlos`'s account and solved the lab.
+(I also tested `2.txt` and other numbered transcript files in Repeater.) The response returned chat log contents, which had `carlos`'s password. I used that password to log into `carlos`'s account.
 
 ## What the developer assumed
 
