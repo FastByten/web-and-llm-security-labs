@@ -1,5 +1,5 @@
 # Lab: Username enumeration via different responses
->**Summary:** Enumerated a valid username via a 2-byte response-length difference in Burp Intruder, then brute-forced its password by spotting the single `302` redirect among otherwise identical `200` responses — successfully logging into the account with no rate limiting in place.
+>**Summary:** Enumerated a valid username via a 2-byte response-length difference in Burp Intruder, then brute-forced its password by spotting the single `302` redirect among otherwise identical `200` responses - successfully logging into the account with no rate limiting in place.
 
 **Platform:** PortSwigger Web Security Academy
 
