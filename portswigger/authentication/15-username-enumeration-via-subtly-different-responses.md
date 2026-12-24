@@ -1,4 +1,5 @@
 # Lab: Username enumeration via subtly different responses
+>**Summary:** Enumerated a valid username using Intruder's Grep-Extract to isolate a single-character discrepancy (a trailing period) in an otherwise identical error message, bypassing random response noise that defeated simple length-sorting — then brute-forced the password via the one `302` redirect in the results.
 
 **Platform:** PortSwigger Web Security Academy
 
@@ -18,7 +19,7 @@ I picked a few responses and diffed them in Comparer. I found differences, like 
 
 Second time around I used Intruder's Grep-Extract (Intruder - Settings - Grep-Extract) to pull the error message `Invalid username or password.` out of every response into a column. After the run, exactly one row was different: its message ended with a trailing period while all the others didn't. That row was the valid username.
 
-With the username fixed, I ran the same setup with the password list as the payload. One response came back as a 302, which means the login succeeded. Logged in with those credentials, lab solved.
+With the username fixed, I ran the same setup with the password list as the payload. One response came back as a 302, which means the login succeeded. Logged in with those credentials.
 
 ## What the developer assumed
 
