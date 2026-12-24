@@ -1,8 +1,9 @@
 # Lab: Multi-step process with no access control on one step
+>**Summary:** Self-promoted to admin by sending the final confirmation step of a multi-step role-upgrade flow directly from a low-privilege session - the server enforced access control only on the initial step, so a non-admin could replay the confirmation request with their own session and target username with no further check.
 
 **Platform:** PortSwigger Web Security Academy
 
-**Topic:** Access control **Vulnerability class:** Broken access control (missing function-level access control / vertical privilege escalation)
+**Topic:** Access control — **Vulnerability class:** Broken access control (missing function-level access control / vertical privilege escalation)
 
 **Tools:** Burp Suite (Proxy, Repeater)
 
