@@ -1,8 +1,9 @@
 # Lab: User ID controlled by request parameter, with unpredictable user IDs
+>**Summary:** Located a target user's "unguessable" GUID leaked in a public blog post's author link, then substituted it into the `/my-account` request to access their account page - demonstrating that an unpredictable identifier alone doesn't prevent IDOR when the ID itself is exposed elsewhere on the site.
 
 **Platform:** PortSwigger Web Security Academy
 
-**Topic:** Access control **Vulnerability class:** Broken access control (Horizontal privilege escalation / IDOR via leaked GUID)
+**Topic:** Access control — **Vulnerability class:** Broken access control (Horizontal privilege escalation / IDOR via leaked GUID)
 
 **Tools:** Browser DevTools, Burp Suite (Proxy, Repeater)
 
@@ -33,7 +34,7 @@ I copied his GUID (`d68d556d-4671-4603-b2f8-aa42e541643f`), went over to Burp Re
 GET /my-account?id=d68d556d-4671-4603-b2f8-aa42e541643f HTTP/2
 ```
 
-Sending that request loaded `carlos`'s account page without any authorization issues. I grabbed his API key from the response and submitted it, completing the lab.
+Sending that request loaded `carlos`'s account page without any authorization issues. I grabbed his API key from the response and submitted it.
 
 ## What the developer assumed
 
