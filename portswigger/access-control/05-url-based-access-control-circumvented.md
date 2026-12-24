@@ -1,7 +1,9 @@
 # Lab: URL-based access control can be circumvented (Portswigger)
+>**Summary:** Bypassed front-end path blocking on `/admin` by exploiting a front-end/back-end routing mismatch - sent a harmless request-line path while routing the back end to the real admin endpoint via the client-controlled `X-Original-URL` header, then isolated where the framework expected the delete action's parameters to land and deleted the target user.
 
-**Topic:** Access control
-**Vulnerability class:** Broken access control (front-end/back-end routing mismatch)
+**Platform:** PortSwigger Web Security Academy
+
+**Topic:** Access control — **Vulnerability class:** Broken access control (front-end/back-end routing mismatch)
 
 **Tools:** Burp Suite (Proxy, Repeater)
 
