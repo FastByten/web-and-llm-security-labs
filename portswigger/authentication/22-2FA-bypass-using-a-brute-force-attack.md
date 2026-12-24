@@ -6,7 +6,7 @@
 
 **Topic:** Authentication — **Vulnerability class:** Broken authentication (2FA brute-force / lockout evasion)
 
-**Tools:** Burp Suite (Repeater, Proxy history), Python [Script](pentest-toolkit/multithreaded_auth_bruteforce.py) (`requests`, `re`, `concurrent.futures`), Kali Linux terminal, 
+**Tools:** Burp Suite (Repeater, Proxy history), Python [Script](https://github.com/FastByten/web-and-llm-security-labs/blob/main/pentest-toolkit/multithreaded_auth_bruteforce.py) (`requests`, `re`, `concurrent.futures`), Kali Linux terminal, 
 
 
 
