@@ -1,7 +1,9 @@
 # Lab: User role can be modified in user profile (Portswigger)
+> **Summary:** Exploited a mass-assignment flaw in the email-change endpoint by injecting an unexpected `roleid` field into the request body - the server saved it without validation, granting a real admin role server-side and full access to delete the target user.
 
-**Topic:** Access control
-**Vulnerability class:** Broken access control (mass assignment)
+**Platform:** PortSwigger Web Security Academy 
+
+**Topic:** Access control — **Vulnerability class:** Broken access control (mass assignment)
 
 **Tools:** Burp Suite (Proxy, Repeater)
 
