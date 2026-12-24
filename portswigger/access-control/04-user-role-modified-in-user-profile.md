@@ -1,4 +1,4 @@
-# Lab: User role can be modified in user profile (Portswigger)
+# Lab: User role can be modified in user profile 
 > **Summary:** Exploited a mass-assignment flaw in the email-change endpoint by injecting an unexpected `roleid` field into the request body - the server saved it without validation, granting a real admin role server-side and full access to delete the target user.
 
 **Platform:** PortSwigger Web Security Academy 
