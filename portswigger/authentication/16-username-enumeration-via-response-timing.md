@@ -1,4 +1,5 @@
 # Lab: Username enumeration via response timing
+>**Summary:** Enumerated a valid username via a response-timing side channel (padding the password to amplify the hashing delay) while bypassing IP-based rate limiting with a spoofed, incrementing `X-Forwarded-For` header per request. Reused the same IP-rotation setup to brute-force the password directly, confirming account takeover.
 
 **Platform:** PortSwigger Web Security Academy
 
