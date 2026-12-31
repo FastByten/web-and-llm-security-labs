@@ -3,7 +3,7 @@
 
 **Platform:** PortSwigger Web Security Academy
 
-**Topic:** Access control — **Vulnerability class:** Broken access control (front-end/back-end routing mismatch)
+**Topic:** Access control — **Vulnerability class:** Broken access control (front-end/back-end routing mismatch) — **CWE:** CWE-346 (related: CWE-807)
 
 **Tools:** Burp Suite (Proxy, Repeater)
 
@@ -24,16 +24,16 @@ A plain `GET /admin` returned `403 Forbidden` with body `"Access denied"`, confi
 The actual bypass, since this app supports `X-Original-URL`:
 
 1. Send the request-line path as something harmless the front end won't block, e.g. `GET / HTTP/2`.
-2. Add a header: `X-Original-Url: /admin`.
+2. Add a header: `X-Original-URL: /admin`.
 3. The front end only inspects the literal path on the request line (`/`), lets it through, and the back-end framework routes based on the `X-Original-URL` header instead, serving the real `/admin` page. This returned `200 OK` with the admin panel's content.
 
 To actually delete `carlos`, I needed the delete action's path and parameter, both visible in the admin panel's own HTML/response once I could view it: `/admin/delete?username=carlos`. Getting this working took another round of trial and error:
 
-- First attempt: `X-Original-Url: /admin/delete?username=carlos` (query string inside the header) → `400 Bad Request`, `"Missing parameter 'username'"`.
+- First attempt: `X-Original-URK: /admin/delete?username=carlos` (query string inside the header) → `400 Bad Request`, `"Missing parameter 'username'"`.
 - This showed the framework reads `X-Original-URL` for the **path only**; it doesn't parse a query string placed inside that header value.
 - Fix: move the query string back onto the real request line, and keep only the path in the header:
   - Request line: `GET /?username=carlos HTTP/2`
-  - Header: `X-Original-Url: /admin/delete`
+  - Header: `X-Original-URL: /admin/delete`
   - This returned `302 Found` (a redirect after the delete action), and the lab marked itself solved.
 
 ## What the developer assumed
