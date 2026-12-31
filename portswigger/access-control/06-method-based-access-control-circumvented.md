@@ -3,7 +3,7 @@
 
 **Platform:** PortSwigger Web Security Academy
 
-**Topic:** Access control — **Vulnerability class:** Broken access control (authorization check missing on an alternate HTTP method)
+**Topic:** Access control — **Vulnerability class:** Broken access control (authorization check missing on an alternate HTTP method) — **CWE:** CWE-650
 
 **Tools:** Burp Suite (Proxy, Repeater)
 
@@ -36,13 +36,15 @@ The developers assumed that the only way a user could change admin roles was by 
 
 ## Root cause
 
-Best I can explain it: the server has one feature, "change someone's role," and there's only supposed to be one door into it, the POST request the UI uses. Somewhere in the code, there's probably a check like "only let this happen if the request is a POST and the person is an admin." But that site also happens to accept the same action as a GET request, and whoever wrote the check only put it on the POST path. So GET skips the check completely and goes straight to doing the thing.
+The authorization check was bound to one specific route (`POST /admin-roles`) instead of to the underlying role-change function itself. The back end still accepted the identical action over `GET`, and that path had no equivalent check, so the request reached the same privileged operation with no verification at all.
 
-Basically: there were two ways in, and only one of them had a guard on it.
+The application had one feature with two ways to reach it, and the access control was enforced on only one of those paths.
 
 ## Fix
 
-If I were the developer, I'd put the check inside the actual "change role" function itself, so it runs no matter how that function got called, instead of putting the check only in front of one specific route.
+- Enforce the authorization check inside the role-change function itself, so it runs regardless of which HTTP method or route was used to reach it.
+- Treat all methods capable of reaching a privileged action (`GET`, `POST`, or any other the framework accepts) as equally sensitive; restrict the accepted methods explicitly rather than assuming only one will be used.
+- Don't assume client behavior (e.g. "the UI only ever sends POST") reflects what the server will actually accept.
 
 ## What I learned
 
