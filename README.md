@@ -23,9 +23,10 @@ Everything here is written in my own words, and only covers labs, practice platf
 
 | # | Lab | Vulnerability class | Write-up |
 |---|-----|---------------------|----------|
-| 12 | Multi-step process with no access control on one step | Broken access control | [read](portswigger/access-control/12-multi-step-process-with-no-access-control-on-one-step.md) |
-| 16 | Username enumeration via response timing | Authentication / Password-based login | [read](portswigger/authentication/16-username-enumeration-via-response-timing.md) |
-| 21 | 2FA broken logic / enforcement | Authentication / Multi-factor | [read](portswigger/authentication/21-2fa-broken-logic.md) |
+| 12 | **Multi-step process with no access control on one step** | Broken access control | [read](portswigger/access-control/12-multi-step-process-with-no-access-control-on-one-step.md) |
+| 16 | **Username enumeration via response timing** | Authentication / Password-based login | [read](portswigger/authentication/16-username-enumeration-via-response-timing.md) |
+| 21 | **2FA broken logic / enforcement** | Authentication / Multi-factor | [read](portswigger/authentication/21-2fa-broken-logic.md) |
+| 22 | **2FA bypass using a brute-force attack** | Authentication / Multi-factor | [read](portswigger/authentication/22-2FA-bypass-using-a-brute-force-attack.md) |
 
 ## Lab write-ups
 
