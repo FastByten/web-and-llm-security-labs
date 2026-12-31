@@ -19,6 +19,14 @@ Everything here is written in my own words, and only covers labs, practice platf
 - [ ] Python basics (HTTP requests, JSON, small automation scripts)
 - [ ] LLM security: OWASP Top 10 for LLM Applications, prompt injection, Garak
 
+## FEATURED Lab write-ups
+
+| # | Lab | Vulnerability class | Write-up |
+|---|-----|---------------------|----------|
+| 12 | Multi-step process with no access control on one step | Broken access control | [read](portswigger/access-control/12-multi-step-process-with-no-access-control-on-one-step.md) |
+| 16 | Username enumeration via response timing | Authentication / Password-based login | [read](portswigger/authentication/16-username-enumeration-via-response-timing.md) |
+| 21 | 2FA broken logic / enforcement | Authentication / Multi-factor | [read](portswigger/authentication/21-2fa-broken-logic.md) |
+
 ## Lab write-ups
 
 | # | Lab | Vulnerability class | Write-up |
@@ -27,7 +35,7 @@ Everything here is written in my own words, and only covers labs, practice platf
 | 2 | Unprotected admin functionality with unpredictable URL | Broken access control | [read](portswigger/access-control/02-unpredictable-admin-url.md) |
 | 3 | User role controlled by request parameter | Broken access control | [read](portswigger/access-control/03-user-role-controlled-by-request-parameter.md) | 
 | 4 | User role modified in user profile | Broken access control | [read](portswigger/access-control/04-user-role-modified-in-user-profile.md) |
-| 5 | URL-based access control ca be circumvented | Broken access control | [read](portswigger/access-control/05-url-based-access-control-circumvented.md) |
+| 5 | URL-based access control can be circumvented | Broken access control | [read](portswigger/access-control/05-url-based-access-control-circumvented.md) |
 | 6 | Method-based access control can be circumvented | Broken access control | [read](portswigger/access-control/06-method-based-access-control-circumvented.md ) |
 | 7 | User ID controlled by request parameter | Broken access control | [read](portswigger/access-control/07-user-id-controlled-by-request-parameter.md) |
 | 8 | User ID controlled by request parameter, with unpredictable user ID | Broken access control | [read](portswigger/access-control/08-user-id-controlled-by-request-parameter-with-unpredictable-user-id's.md) | 
