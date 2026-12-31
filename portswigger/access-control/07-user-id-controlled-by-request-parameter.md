@@ -3,7 +3,7 @@
 
 **Platform:** PortSwigger Web Security Academy
 
-**Topic:** Access control — **Vulnerability class:** Broken access control / IDOR (horizontal privilege escalation)
+**Topic:** Access control — **Vulnerability class:** Broken access control / IDOR (horizontal privilege escalation) — **CWE:** CWE-639
 
 **Tools:** Burp Suite (Proxy, Repeater)
 
@@ -35,13 +35,15 @@ The developer assumed that users would only ever visit their own `/my-account` p
 
 ## Root cause
 
-Best I can explain it: the backend is using the `id` parameter from the URL directly to look up and display user account details, without actually checking if the person making the request is logged in as that specific user. 
+The backend used the `id` parameter from the URL directly to look up and return user account data, without checking that it matched the identity tied to the active session.
 
-Basically, my session cookie proved I was logged in as `wiener`, so the server knew who I was-it just never compared my session cookie against the `id=carlos` parameter I was asking for. 
+The session cookie authenticated me as `wiener`, so the server knew who I was, it just never compared that identity against the `id=carlos` value I was requesting. Authentication and authorization were handled as two unrelated steps instead of one check depending on the other.
 
 ## Fix
 
-If I were the developer, I wouldn't rely on a user-controlled URL parameter like `?id=` to decide which account page to show. Instead, the server should pull the user's identity directly from their active server-side session token, or at the very least, verify that the logged-in user matches the requested `id` before returning any data.
+- Derive the target user's identity from the server-side session, not from a client-supplied URL parameter.
+- If an `id` parameter must exist at all, verify server-side that it matches the authenticated session's user before returning any data.
+- Treat authentication (who is this request from) and authorization (what is that identity allowed to see) as a single dependent check, not two independent ones.
 
 ## What I learned
 
