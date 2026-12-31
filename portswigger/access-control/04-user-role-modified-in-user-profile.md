@@ -3,7 +3,7 @@
 
 **Platform:** PortSwigger Web Security Academy 
 
-**Topic:** Access control — **Vulnerability class:** Broken access control (mass assignment)
+**Topic:** Access control — **Vulnerability class:** Broken access control (mass assignment) — **CWE:** CWE-915
 
 **Tools:** Burp Suite (Proxy, Repeater)
 
