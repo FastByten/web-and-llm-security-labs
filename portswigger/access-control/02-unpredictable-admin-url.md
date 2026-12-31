@@ -1,9 +1,9 @@
 # Lab: Unprotected admin functionality with unpredictable URL
->**Summary:** Found an admin panel's randomized path by reading client-side JavaScript via view-source, which conditionally rendered an admin link but shipped the hardcoded URL to every visitor regardless of role — accessed the panel directly with no server-side check and deleted the target user.
+>**Summary:** Found an admin panel's randomized path by reading client-side JavaScript via view-source, which conditionally rendered an admin link but shipped the hardcoded URL to every visitor regardless of role - accessed the panel directly with no server-side check and deleted the target user.
 
 **Platform:** PortSwigger Web Security Academy
 
-**Topic:** Access control — **Vulnerability class:** Broken access control (security through obscurity, information leak in client-side code) 
+**Topic:** Access control — **Vulnerability class:** Client-side-only authorization check (admin path leaked in JavaScript, no server-side enforcement) — **CWE:** CWE-602 (related: CWE-306)
 
 **Tools:** Web browser (view-source with Ctrl+U), Burp Suite
 
