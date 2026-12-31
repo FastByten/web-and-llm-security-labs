@@ -1,9 +1,9 @@
 # Lab: User role controlled by request parameter 
->**Summary:** Escalated privileges by editing a client-side `Admin` cookie from `false` to `true` — the server trusted this self-reported flag for authorization instead of verifying role server-side - granting access to the admin panel and deletion rights over the target user.
+>**Summary:** Escalated privileges by editing a client-side `Admin` cookie from `false` to `true` - the server trusted this self-reported flag for authorization instead of verifying role server-side - granting access to the admin panel and deletion rights over the target user.
 
 **Platform:** PortSwigger Web Security Academy
 
-**Topic:** Access control — **Vulnerability class:** Broken access control (client-controlled authorization data)
+**Topic:** Access control — **Vulnerability class:** Broken access control (client-controlled authorization data) — **CWE:** CWE-565 (related: CWE-807)
 
 **Tools:** Burp Suite (Proxy, Repeater, browser dev tools)
 
@@ -43,5 +43,4 @@ This is different from the first two access control labs in this series. Those h
 
 - Repeater is for testing a request in isolation; changing my browser's actual cookie (via dev tools) is what's needed to interact with the resulting page normally.
 - "The client sent it" is never proof of anything the server should trust for authorization. Only server-held state is trustworthy.
-- Progression across the three access control labs so far:
-
+- Progression across the three access control labs so far: lab 1 had no access control check at all; lab 2 had a check, but it only ran client-side in JavaScript, with no server-side enforcement behind it; lab 3 (this lab) had a server-side check, but it trusted a client-controlled value instead of verified server state. Each lab moves the flaw one step closer to the server, but the underlying failure — trusting the client instead of verifying on the server — stays the same.
