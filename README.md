@@ -67,7 +67,7 @@ Everything here is written in my own words, and only covers labs, practice platf
 | 33 | SQL injection attack, listing the database contents on non-Oracle databases | SQL Injection | 🔜 Planned |
 | 34 | SQL injection attack, listing the database contents on Oracle | SQL Injection | 🔜 Planned |
 | 35 | SQL injection UNION attack, determining the number of columns returned by the query | SQL Injection | [read](portswigger/sql-injection/SQL-injection-UNION-attack-determining-the-number-of-columns-returned-by-the-query.md) |
-| 36 | SQL injection UNION attack, finding a column containing text | SQL Injection | 🔜 Planned |
+| 36 | SQL injection UNION attack, finding a column containing text | SQL Injection | [read](portswigger/sql-injection/SQinjection-UNION-attack-finding-a-column-containing-text.md) |
 | 37 | SQL injection UNION attack, retrieving data from other tables | SQL Injection | 🔜 Planned |
 | 38 | SQL injection UNION attack, retrieving multiple values in a single column | SQL Injection | 🔜 Planned |
 | 39 | Blind SQL injection with conditional responses | SQL Injection | 🔜 Planned |
