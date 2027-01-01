@@ -69,7 +69,7 @@ Everything here is written in my own words, and only covers labs, practice platf
 | 35 | SQL injection UNION attack, determining the number of columns returned by the query | SQL Injection | [read](portswigger/sql-injection/SQL-injection-UNION-attack-determining-the-number-of-columns-returned-by-the-query.md) |
 | 36 | SQL injection UNION attack, finding a column containing text | SQL Injection | [read](portswigger/sql-injection/SQinjection-UNION-attack-finding-a-column-containing-text.md) |
 | 37 | SQL injection UNION attack, retrieving data from other tables | SQL Injection | [read](portswigger/sql-injection/SQL-injection-UNION-attack-retrieving-data-from-other-tables.md) |
-| 38 | SQL injection UNION attack, retrieving multiple values in a single column | SQL Injection | 🔜 Planned |
+| 38 | SQL injection UNION attack, retrieving multiple values in a single column | SQL Injection | [read](portswigger/sql-injection/SQL-injection-UNION-attack-retrieving-multiple-value-sin-a-single-column.md) |
 | 39 | Blind SQL injection with conditional responses | SQL Injection | 🔜 Planned |
 | 40 | Blind SQL injection with conditional errors | SQL Injection | 🔜 Planned |
 | 41 | Visible error-based SQL injection | SQL Injection | 🔜 Planned |
