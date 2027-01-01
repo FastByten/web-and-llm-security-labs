@@ -63,7 +63,7 @@ Everything here is written in my own words, and only covers labs, practice platf
 | 29 | SQL injection vulnerability allowing login bypass | SQL Injection | [read](portswigger/sql-injection/29-SQL-injection-vulnerability-allowing-login-bypass.md) |
 | 30 | SQL injection with filter bypass via XML encoding | SQL Injection | 🔜 Planned |
 | 31 | SQL injection attack, querying the database type and version on Oracle | SQL Injection | 🔜 Planned |
-| 32 | SQL injection attack, querying the database type and version on MySQL and Microsoft | SQL Injection | 🔜 Planned |
+| 32 | SQL injection attack, querying the database type and version on MySQL and Microsoft | SQL Injection | [read](portswigger/sql-injection/SQL-injection-attack,-querying-the-database-type-and-version-on-MySQL-and-Microsoft.md) |
 | 33 | SQL injection attack, listing the database contents on non-Oracle databases | SQL Injection | 🔜 Planned |
 | 34 | SQL injection attack, listing the database contents on Oracle | SQL Injection | 🔜 Planned |
 | 35 | SQL injection UNION attack, determining the number of columns returned by the query | SQL Injection | [read](portswigger/sql-injection/SQL-injection-UNION-attack-determining-the-number-of-columns-returned-by-the-query.md) |
