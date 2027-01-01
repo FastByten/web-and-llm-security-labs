@@ -26,7 +26,7 @@ Pitchfork pairs them up: request N uses username N and IP N, so every request co
 
 With the long password and fresh IPs, one username came back with a response time of ~168 ms while the next closest was around 30 ms lower. That outlier was the valid username: the server was hashing my long password for it.
 
-"Fixed the username, kept the same Pitchfork + rotating `X-Forwarded-For` setup (still needed to dodge the rate limiter), but swapped the payload list to the candidate passwords. No timing analysis needed this time, the correct password just returned a 302 instead of the usual failure response."
+Fixed the username, kept the same Pitchfork + rotating `X-Forwarded-For` setup (still needed to dodge the rate limiter), but swapped the payload list to the candidate passwords. No timing analysis needed this time, the correct password just returned a 302 instead of the usual failure response.
 
 ## What the developer assumed
 
