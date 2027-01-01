@@ -60,7 +60,7 @@ Everything here is written in my own words, and only covers labs, practice platf
 | 26 | Password reset poisoning via middleware | Authentication / Other Mechanisms | 🔜 Planned |
 | 27 | Password brute-force via password change | Authentication / Other Mechanisms | 🔜 Planned |
 | 28 | SQL injection vulnerability in WHERE clause allowing retrieval of hidden data | SQL Injection | [read](portswigger/sql-injection/Lab-SQL-injection-vulnerability-in-WHERE-clause-allowing-retrieval-of-hidden-data.md)|
-| 29 | SQL injection vulnerability allowing login bypass | SQL Injection | 🔜 Planned |
+| 29 | SQL injection vulnerability allowing login bypass | SQL Injection | [read](portswigger/sql-injection/29-SQL-injection-vulnerability-allowing-login-bypass.md) |
 | 30 | SQL injection with filter bypass via XML encoding | SQL Injection | 🔜 Planned |
 | 31 | SQL injection attack, querying the database type and version on Oracle | SQL Injection | 🔜 Planned |
 | 32 | SQL injection attack, querying the database type and version on MySQL and Microsoft | SQL Injection | 🔜 Planned |
