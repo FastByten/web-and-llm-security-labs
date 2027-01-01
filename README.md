@@ -66,7 +66,7 @@ Everything here is written in my own words, and only covers labs, practice platf
 | 32 | SQL injection attack, querying the database type and version on MySQL and Microsoft | SQL Injection | 🔜 Planned |
 | 33 | SQL injection attack, listing the database contents on non-Oracle databases | SQL Injection | 🔜 Planned |
 | 34 | SQL injection attack, listing the database contents on Oracle | SQL Injection | 🔜 Planned |
-| 35 | SQL injection UNION attack, determining the number of columns returned by the query | SQL Injection | 🔜 Planned |
+| 35 | SQL injection UNION attack, determining the number of columns returned by the query | SQL Injection | [read](portswigger/sql-injection/SQL-injection-UNION-attack-determining-the-number-of-columns-returned-by-the-query.md) |
 | 36 | SQL injection UNION attack, finding a column containing text | SQL Injection | 🔜 Planned |
 | 37 | SQL injection UNION attack, retrieving data from other tables | SQL Injection | 🔜 Planned |
 | 38 | SQL injection UNION attack, retrieving multiple values in a single column | SQL Injection | 🔜 Planned |
